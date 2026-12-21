@@ -83,8 +83,8 @@ The three steps still run separately if you need them: `python3 -m src.discover`
 Check a repository of skills on every pull request:
 
 ```yaml
-- uses: actions/checkout@v4
-- uses: actions/setup-python@v5
+- uses: actions/checkout@v5
+- uses: actions/setup-python@v6
   with:
     python-version: "3.12"
 - run: git clone --depth 1 https://github.com/tsu007/claude-skill-auditor.git "$RUNNER_TEMP/auditor"
