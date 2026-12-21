@@ -1,0 +1,31 @@
+name: Idea for a new check
+description: Suggest a problem the auditor should detect.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What goes wrong for users when a skill has this issue?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: A SKILL.md (or folder layout) that should be flagged.
+      render: markdown
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suggested severity
+      options:
+        - "error: Claude cannot use the skill properly"
+        - "warning: likely wrong or unpredictable behavior"
+        - "info: advice, or could have false positives"
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to open a pull request for this (see CONTRIBUTING.md).

@@ -1,0 +1,25 @@
+name: Wrong finding (false positive or miss)
+description: A check flagged something that is fine, or missed a real problem.
+labels: [false-positive]
+body:
+  - type: input
+    id: finding
+    attributes:
+      label: Finding type
+      description: The type shown in the report, e.g. missing_linked_file or a potential overlap pair.
+    validations:
+      required: true
+  - type: textarea
+    id: skill
+    attributes:
+      label: Smallest SKILL.md that shows it
+      description: Trim it down to the frontmatter and lines that matter. Include folder layout if relevant.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the result is wrong
+    validations:
+      required: true

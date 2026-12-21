@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.13"]
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: ubuntu-latest
+            python: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Sample report is up to date
+        run: python scripts/build_sample_report.py --check
+
+      - name: The auditor passes its own audit
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/skills"
+          cp -r . "$RUNNER_TEMP/skills/skill-auditor"
+          python audit.py --no-defaults --root "$RUNNER_TEMP/skills" --out "$RUNNER_TEMP/audit" --fail-on info
